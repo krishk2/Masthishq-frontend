@@ -1,9 +1,9 @@
-import axios from 'axios';
+import { reminderService } from '../services/reminderService';
 
-const urlBase64ToUint8Array = (base64String) => {
+export const urlBase64ToUint8Array = (base64String) => {
     const padding = '='.repeat((4 - base64String.length % 4) % 4);
     const base64 = (base64String + padding)
-        .replace(/\-/g, '+')
+        .replace(/-/g, '+')
         .replace(/_/g, '/');
 
     const rawData = window.atob(base64);
@@ -15,58 +15,89 @@ const urlBase64ToUint8Array = (base64String) => {
     return outputArray;
 };
 
-export const subscribeToPush = async (apiBase) => {
-    if (!('serviceWorker' in navigator)) {
-        console.error("Service Worker not supported");
+export const isPushSupported = () => {
+    return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+};
+
+export const checkPushStatus = async () => {
+    if (!isPushSupported()) return false;
+    if (Notification.permission !== 'granted') return false;
+    try {
+        const reg = await navigator.serviceWorker.getRegistration('/sw.js');
+        if (!reg) return false;
+        const sub = await reg.pushManager.getSubscription();
+        return !!sub;
+    } catch {
+        return false;
+    }
+};
+
+export const subscribeToPush = async () => {
+    if (!isPushSupported()) {
+        console.warn("Push notifications or Service Workers not supported in this browser.");
+        alert("Push notifications are not supported in this browser.");
         return false;
     }
 
     try {
-        // 1. Check Permission First
+        // 1. Check & Request Permission
         if (Notification.permission === 'denied') {
-            alert("Please enable notification permissions in your browser settings for this site.");
+            alert("Notification permission is blocked. Please enable notifications in your browser site settings.");
             return false;
         }
 
         const permission = await Notification.requestPermission();
         if (permission !== 'granted') {
-            console.error("Permission not granted for Notification");
+            console.warn("Notification permission not granted:", permission);
             return false;
         }
 
-        // 2. Register Service Worker
-        const registration = await navigator.serviceWorker.register('/sw.js');
-        console.log("SW Registered:", registration);
+        // 2. Register Service Worker & Wait until ready
+        await navigator.serviceWorker.register('/sw.js');
+        const registration = await navigator.serviceWorker.ready;
+        console.log("SW Registered and Ready:", registration);
 
-        // 2.5 Unsubscribe existing if any (Invalidates old keys)
+        // 3. Get VAPID Public Key from Backend
+        const keyData = await reminderService.getVapidKey();
+        const publicKey = keyData?.public_key;
+
+        if (!publicKey) {
+            console.error("No VAPID public key returned from server.");
+            alert("Could not retrieve notification keys from server.");
+            return false;
+        }
+
+        // 4. Invalidate old subscription if any
         const existingSub = await registration.pushManager.getSubscription();
         if (existingSub) {
-            console.log("Unsubscribing old subscription...");
+            console.log("Unsubscribing previous subscription...");
             await existingSub.unsubscribe();
         }
 
-        // 3. Get VAPID Key from Backend
-        const keyRes = await axios.get(`${apiBase}/reminders/vapid-key`);
-        const publicKey = keyRes.data.public_key;
-
-        if (!publicKey) {
-            console.error("No VAPID key returned from server");
-            return false;
-        }
-
-        // 4. Subscribe (New)
+        // 5. Subscribe to Push Manager
         const subscription = await registration.pushManager.subscribe({
             userVisibleOnly: true,
             applicationServerKey: urlBase64ToUint8Array(publicKey)
         });
 
-        // 4. Send Subscription to Backend
-        await axios.post(`${apiBase}/reminders/subscribe`, subscription);
-        console.log("Push Subscribed!", subscription);
-        return true;
+        // 6. Send Subscription to Backend (serialized cleanly)
+        const subData = subscription.toJSON ? subscription.toJSON() : JSON.parse(JSON.stringify(subscription));
+        await reminderService.subscribe(subData);
+        console.log("✅ Push successfully subscribed and saved to backend!", subData);
 
+        return true;
     } catch (error) {
-        console.error("Push Error:", error);
+        console.error("Push Subscription Error:", error);
         return false;
+    }
+};
+
+export const sendTestPush = async () => {
+    try {
+        const res = await reminderService.sendTestNotification();
+        return res;
+    } catch (err) {
+        console.error("Test push notification error:", err);
+        throw err;
     }
 };

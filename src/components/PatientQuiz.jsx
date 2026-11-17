@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
 import { Brain, CheckCircle, XCircle, Award } from 'lucide-react';
-
-const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:8000/api/v1";
+import { quizService } from '../services/quizService';
 
 const PatientQuiz = ({ onFinish }) => {
     const [loading, setLoading] = useState(true);
@@ -19,9 +17,9 @@ const PatientQuiz = ({ onFinish }) => {
 
     const fetchQuiz = async () => {
         try {
-            const res = await axios.get(`${API_BASE}/quiz/daily`);
-            if (res.data && Array.isArray(res.data) && res.data.length > 0) {
-                setQuestions(res.data);
+            const data = await quizService.getDailyQuiz();
+            if (data && Array.isArray(data) && data.length > 0) {
+                setQuestions(data);
             } else {
                 setError("No new memories to quiz you on yet! Enroll some people first.");
             }
@@ -48,7 +46,7 @@ const PatientQuiz = ({ onFinish }) => {
 
         // Send result to backend
         try {
-            await axios.post(`${API_BASE}/quiz/submit`, {
+            await quizService.submitQuiz({
                 question: currentQ.question,
                 expected_answer: currentQ.correct_answer,
                 patient_response: option,
@@ -158,10 +156,11 @@ const PatientQuiz = ({ onFinish }) => {
                     flex-direction: column;
                     align-items: center;
                     justify-content: center;
-                    height: 100%;
+                    min-height: 100%;
                     padding: 2rem;
                     color: white;
                     text-align: center;
+                    box-sizing: border-box;
                 }
                 .question-card {
                     background: rgba(30, 41, 59, 0.8);
