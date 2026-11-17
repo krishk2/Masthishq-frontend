@@ -3,6 +3,8 @@
  * High-fidelity, dense scene understanding, detailed captioning,
  * in-camera OCR, and visual grounding running client-side on WebGPU via Transformers.js.
  */
+import memoryService from './memoryService';
+
 let pipelineInstance = null;
 let isInitializing = false;
 let initPromise = null;
@@ -329,7 +331,6 @@ export async function describeSceneHybrid({
 
   // Backend Fallback via Groq
   try {
-    const memoryService = (await import('./memoryService')).default;
     const fallbackRes = await memoryService.describeScene({
       imageBlob: imageBlob || (imageSource instanceof Blob ? imageSource : null),
       prompt,
