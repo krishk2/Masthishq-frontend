@@ -18,10 +18,10 @@ const AvatarCanvas = ({ isSpeaking, isProcessing, message }) => {
             <div className="absolute inset-0 bg-gradient-to-b from-indigo-900/20 to-black/80 z-0 pointer-events-none" />
 
             {/* Avatar Content */}
-            <div className="relative z-10 flex flex-col items-center justify-center h-full w-full p-6">
+            <div className="relative z-10 flex flex-col items-center justify-center h-full w-full p-4 sm:p-6">
 
                 {/* Avatar Display Container */}
-                <div className="relative w-full max-w-lg aspect-square flex items-center justify-center">
+                <div className="relative w-full max-w-[280px] sm:max-w-lg aspect-square flex items-center justify-center">
                     {!imgFailed ? (
                         <img
                             key={avatarSrc}

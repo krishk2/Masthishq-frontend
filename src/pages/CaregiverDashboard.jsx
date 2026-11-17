@@ -1010,6 +1010,47 @@ const CaregiverDashboard = ({ onSwitchToPatient }) => {
                 
                 .btn-del { background: transparent; border: none; color: #ef4444; opacity: 0.5; cursor: pointer; padding: 5px; }
                 .btn-del:hover { opacity: 1; background: rgba(239, 68, 68, 0.1); border-radius: 4px; }
+
+                @media (max-width: 640px) {
+                    .dashboard-container {
+                        padding-top: 14px;
+                        padding-bottom: 80px;
+                    }
+                    .tabs {
+                        gap: 8px;
+                        margin-bottom: 20px;
+                        padding: 0 12px;
+                        overflow-x: auto;
+                        justify-content: flex-start;
+                        flex-wrap: nowrap;
+                        scrollbar-width: none;
+                        -webkit-overflow-scrolling: touch;
+                    }
+                    .tab {
+                        padding: 8px 14px;
+                        font-size: 0.82rem;
+                        white-space: nowrap;
+                        flex-shrink: 0;
+                    }
+                    .stats-header {
+                        grid-template-columns: 1fr;
+                        gap: 12px;
+                    }
+                    .stat-value {
+                        font-size: 2.2rem;
+                    }
+                    .enroll-wrapper, .analytics-container, .tasks-container {
+                        padding: 12px;
+                    }
+                    .step-btn-group {
+                        flex-direction: column;
+                        gap: 12px;
+                    }
+                    .step-btn-group button {
+                        width: 100%;
+                        justify-content: center;
+                    }
+                }
             `}</style>
         </div>
     );

@@ -35,6 +35,7 @@ function App() {
   const [enrollType, setEnrollType] = useState('person'); // 'person' or 'object'
   const [captureTrigger, setCaptureTrigger] = useState(0);
   const [enrollData, setEnrollData] = useState(null);
+  const [mobileTab, setMobileTab] = useState('chat'); // 'chat' | 'avatar' (Mobile Assistant Switcher)
 
   // Authentication & Guard State
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -502,8 +503,26 @@ function App() {
     // Patient Assistant Main Stage
     content = (
       <div className="app-container">
+        {/* Mobile View Switcher (< 1024px) */}
+        <div className="mobile-assistant-switcher">
+          <button 
+            type="button"
+            className={`switcher-pill ${mobileTab === 'chat' ? 'active' : ''}`}
+            onClick={() => setMobileTab('chat')}
+          >
+            <span>💬 Chat & Vision</span>
+          </button>
+          <button 
+            type="button"
+            className={`switcher-pill ${mobileTab === 'avatar' ? 'active' : ''}`}
+            onClick={() => setMobileTab('avatar')}
+          >
+            <span>👤 Companion Avatar</span>
+          </button>
+        </div>
+
         {/* MAIN STAGE (FULL WIDTH) */}
-        <div className="main-stage">
+        <div className={`main-stage ${mobileTab === 'avatar' ? 'show-avatar-mobile' : 'show-chat-mobile'}`}>
           <div className="avatar-zone">
             <AvatarCanvas isSpeaking={isSpeaking} isProcessing={isProcessing} processingStatus={processingStatus} message={avatarMessage} />
           </div>
@@ -545,8 +564,41 @@ function App() {
             background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
             color: var(--text);
             overflow: hidden;
-            flex-direction: row; 
+            flex-direction: column; 
             width: 100%;
+        }
+        .mobile-assistant-switcher {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 20;
+            flex-shrink: 0;
+        }
+        .switcher-pill {
+            flex: 1;
+            max-width: 190px;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #94a3b8;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .switcher-pill.active {
+            background: linear-gradient(90deg, #7c3aed, #4f46e5);
+            color: white;
+            border-color: #8b5cf6;
+            box-shadow: 0 2px 10px rgba(124, 58, 237, 0.35);
         }
         .main-stage {
             flex: 1;
@@ -555,9 +607,11 @@ function App() {
             position: relative;
             background: transparent;
             overflow: hidden;
+            width: 100%;
+            height: 100%;
         }
         .avatar-zone {
-            width: 500px;
+            width: 440px;
             height: 100%;
             position: relative;
             background: transparent;
@@ -573,6 +627,35 @@ function App() {
             justify-content: center;
             overflow: hidden;
             background: transparent;
+            min-width: 0;
+        }
+
+        @media (max-width: 1023px) {
+            .mobile-assistant-switcher {
+                display: flex;
+            }
+            .main-stage {
+                flex-direction: column;
+                height: calc(100% - 48px);
+            }
+            .show-chat-mobile .avatar-zone {
+                display: none !important;
+            }
+            .show-chat-mobile .chat-zone {
+                display: flex !important;
+                flex: 1;
+                width: 100%;
+                height: 100%;
+            }
+            .show-avatar-mobile .avatar-zone {
+                display: flex !important;
+                flex: 1;
+                width: 100%;
+                height: 100%;
+            }
+            .show-avatar-mobile .chat-zone {
+                display: none !important;
+            }
         }
       `}</style>
       </div>
@@ -600,14 +683,16 @@ function App() {
           display: flex;
           flex-direction: column;
           height: 100vh;
+          height: 100dvh;
           width: 100%;
           background: #0f172a;
           overflow: hidden;
         }
         .main-content-scroll-area {
           flex: 1;
-          margin-top: 70px;
-          height: calc(100vh - 70px);
+          margin-top: 64px;
+          height: calc(100vh - 64px);
+          height: calc(100dvh - 64px);
           width: 100%;
           box-sizing: border-box;
         }
@@ -626,6 +711,13 @@ function App() {
         @media (min-height: 650px) {
           .view-patient-mode {
             overflow: hidden;
+          }
+        }
+        @media (max-width: 767px) {
+          .main-content-scroll-area {
+            margin-top: 56px;
+            height: calc(100dvh - 116px);
+            padding-bottom: 0px;
           }
         }
       `}</style>

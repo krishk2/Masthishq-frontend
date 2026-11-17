@@ -629,10 +629,10 @@ function ChatInterface({
   return (
     <div className="flex flex-col h-full bg-slate-900/50 backdrop-blur-xl border-l border-white/5 relative">
       {/* Header with Gemini-Live Mode Toggle & GPU Turbo Badge */}
-      <div className="p-3 px-4 border-b border-white/5 flex items-center justify-between bg-slate-900/90 sticky top-0 z-10">
-        <div className="flex items-center gap-2.5">
-          <Sparkles className="text-purple-400" size={18} />
-          <h2 className="font-semibold text-slate-200 text-xs tracking-wider uppercase">
+      <div className="p-2 sm:p-3 px-3 sm:px-4 border-b border-white/5 flex items-center justify-between gap-2 bg-slate-900/90 sticky top-0 z-10 flex-wrap sm:flex-nowrap">
+        <div className="flex items-center gap-2">
+          <Sparkles className="text-purple-400 shrink-0" size={16} />
+          <h2 className="font-semibold text-slate-200 text-xs tracking-wider uppercase hidden xs:inline">
             Memory Assistant
           </h2>
 
@@ -641,22 +641,21 @@ function ChatInterface({
             <button
               type="button"
               onClick={() => setShowGpuModal(true)}
-              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-all shadow-sm shadow-emerald-950/40"
+              className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-all shadow-sm shadow-emerald-950/40 shrink-0"
               title="GPU Turbo Active (WebGPU Hardware Acceleration)"
             >
               <Zap size={10} className="text-emerald-400" />
-              <span>GPU Turbo: ON</span>
+              <span>GPU Turbo</span>
             </button>
           ) : (
             <button
               type="button"
               onClick={() => setShowGpuModal(true)}
-              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 transition-all"
+              className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 transition-all shrink-0"
               title="Running on CPU (WebAssembly SIMD). Click to see GPU Turbo instructions."
             >
               <Cpu size={10} className="text-amber-400" />
-              <span>Engine: CPU</span>
-              <span className="text-[9px] bg-amber-400/20 px-1 rounded text-amber-200 ml-0.5 font-bold">Boost?</span>
+              <span>CPU</span>
             </button>
           )}
         </div>
@@ -664,15 +663,16 @@ function ChatInterface({
         {/* Gemini-Live Mode Toggle Button */}
         <button
           onClick={handleToggleLiveMode}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+          className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all border shrink-0 ${
             isLiveMode
               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-lg shadow-emerald-500/20 animate-pulse'
               : 'bg-slate-800 text-slate-400 hover:text-white border-slate-700 hover:border-slate-600'
           }`}
           title="Toggle Hands-Free Live Voice Conversation (Gemini-Live style)"
         >
-          <Radio size={13} className={isLiveMode ? 'text-emerald-400' : 'text-slate-400'} />
-          <span>{isLiveMode ? 'Gemini Live Active' : 'Start Gemini Live'}</span>
+          <Radio size={12} className={isLiveMode ? 'text-emerald-400' : 'text-slate-400'} />
+          <span className="hidden sm:inline">{isLiveMode ? 'Gemini Live Active' : 'Start Gemini Live'}</span>
+          <span className="sm:hidden">{isLiveMode ? 'Live Active' : 'Live Voice'}</span>
         </button>
       </div>
 
@@ -900,18 +900,19 @@ function ChatInterface({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="flex justify-end w-full"
+              className="flex justify-center sm:justify-end w-full my-2"
             >
-              <div className="bg-slate-900 border border-purple-500/50 p-2 rounded-2xl shadow-2xl relative max-w-sm">
+              <div className="bg-slate-900 border border-purple-500/50 p-2 rounded-2xl shadow-2xl relative w-full max-w-sm sm:max-w-md">
                 <div className="flex justify-between items-center mb-2 px-1">
                   <span className="text-xs text-purple-300 font-bold uppercase tracking-wider">
                     {cameraMode === 'vlm' ? 'FLORENCE-2 VISION' : `${cameraMode} SCAN`}
                   </span>
                   <button
                     onClick={() => setShowCamera(false)}
-                    className="text-slate-400 hover:text-white"
+                    className="text-slate-400 hover:text-white p-1"
+                    aria-label="Close camera"
                   >
-                    <X size={16} />
+                    <X size={18} />
                   </button>
                 </div>
                 <div className="rounded-xl overflow-hidden bg-black relative w-full">
@@ -954,7 +955,7 @@ function ChatInterface({
       </div>
 
       {/* Input Footer */}
-      <div className="p-4 bg-slate-900 border-t border-white/5 space-y-3 z-20">
+      <div className="p-2.5 sm:p-4 bg-slate-900 border-t border-white/5 space-y-2 sm:space-y-3 z-20 pb-[max(12px,env(safe-area-inset-bottom))]">
         {/* Quick actions */}
         {!showCamera && (
           <div className="flex gap-2 overflow-x-auto pb-1">

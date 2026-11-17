@@ -182,6 +182,19 @@ const PatientQuiz = ({ onFinish }) => {
                     grid-template-columns: 1fr 1fr;
                     gap: 1rem;
                 }
+                @media (max-width: 640px) {
+                    .options-grid {
+                        grid-template-columns: 1fr;
+                        gap: 0.75rem;
+                    }
+                    .option-btn {
+                        padding: 1rem 1.25rem !important;
+                        font-size: 1.05rem !important;
+                    }
+                    .quiz-card {
+                        padding: 1.25rem 1rem !important;
+                    }
+                }
                 .option-btn {
                     background: rgba(255,255,255,0.05);
                     border: 1px solid rgba(255,255,255,0.1);
