@@ -1243,6 +1243,187 @@ const LandingPage = ({ onGetStarted }) => {
                     }
                 }
 
+                @media (max-width: 640px) {
+                    .hero-section {
+                        padding: 32px 16px 48px;
+                        gap: 32px;
+                    }
+                    .hero-title {
+                        font-size: 2.2rem;
+                        letter-spacing: -1px;
+                    }
+                    .hero-desc {
+                        font-size: 1rem;
+                        margin-bottom: 24px;
+                    }
+                    .badge-pill {
+                        font-size: 0.78rem;
+                        padding: 6px 14px;
+                        margin-bottom: 16px;
+                    }
+                    .hero-actions {
+                        flex-direction: column;
+                        width: 100%;
+                        gap: 12px;
+                        margin-bottom: 24px;
+                    }
+                    .btn-primary-glow {
+                        width: 100%;
+                        justify-content: center;
+                        padding: 14px 24px;
+                        font-size: 1rem;
+                        border-radius: 14px;
+                    }
+                    .btn-secondary-glass {
+                        width: 100%;
+                        justify-content: center;
+                        padding: 14px 20px;
+                        font-size: 0.95rem;
+                    }
+                    .trust-badges {
+                        gap: 12px;
+                    }
+                    .trust-item {
+                        font-size: 0.8rem;
+                    }
+                    .interactive-preview-card {
+                        padding: 14px;
+                        border-radius: 20px;
+                    }
+                    .preview-top-tabs {
+                        gap: 3px;
+                        padding: 4px;
+                        border-radius: 12px;
+                        overflow-x: auto;
+                        flex-wrap: nowrap;
+                        -webkit-overflow-scrolling: touch;
+                        scrollbar-width: none;
+                    }
+                    .preview-top-tabs::-webkit-scrollbar {
+                        display: none;
+                    }
+                    .preview-tab {
+                        font-size: 0.68rem;
+                        padding: 7px 5px;
+                        min-width: fit-content;
+                        white-space: nowrap;
+                        gap: 4px;
+                    }
+                    .preview-body {
+                        min-height: 220px;
+                    }
+                    .features-section {
+                        padding: 48px 16px;
+                    }
+                    .section-title {
+                        font-size: 1.75rem;
+                    }
+                    .section-sub {
+                        font-size: 1rem;
+                    }
+                    .section-head {
+                        margin-bottom: 32px;
+                    }
+                    .cap-card {
+                        padding: 24px 20px;
+                        border-radius: 20px;
+                    }
+                    .cap-card h3 {
+                        font-size: 1.15rem;
+                    }
+                    .cap-card p {
+                        font-size: 0.88rem;
+                    }
+                    .dual-journey-section {
+                        padding: 40px 16px 56px;
+                    }
+                    .journey-card {
+                        padding: 28px 22px;
+                        border-radius: 22px;
+                    }
+                    .journey-card h3 {
+                        font-size: 1.4rem;
+                    }
+                    .how-it-works-section {
+                        padding: 32px 16px 56px;
+                    }
+                    .step-card {
+                        padding: 22px 18px;
+                    }
+                    .step-card h4 {
+                        font-size: 1.05rem;
+                    }
+                    .cta-banner-section {
+                        padding: 0 16px;
+                        margin-bottom: 40px;
+                    }
+                    .cta-banner-card {
+                        padding: 36px 20px;
+                        border-radius: 24px;
+                    }
+                    .cta-banner-card h2 {
+                        font-size: 1.75rem;
+                    }
+                    .cta-banner-card p {
+                        font-size: 1rem;
+                    }
+                    .btn-primary-glow.big {
+                        font-size: 1.05rem;
+                        padding: 14px 28px;
+                        border-radius: 16px;
+                        width: 100%;
+                        justify-content: center;
+                    }
+                    .footer-bar {
+                        padding: 32px 16px;
+                        padding-bottom: calc(32px + 68px);
+                    }
+                    .footer-content {
+                        flex-direction: column;
+                        align-items: center;
+                        text-align: center;
+                        gap: 14px;
+                    }
+                    .footer-rights {
+                        font-size: 0.8rem;
+                    }
+                    .footer-links {
+                        gap: 14px;
+                        flex-wrap: wrap;
+                        justify-content: center;
+                    }
+                }
+
+                @media (max-width: 480px) {
+                    .hero-title {
+                        font-size: 1.85rem;
+                    }
+                    .hero-desc {
+                        font-size: 0.92rem;
+                    }
+                    .preview-tab {
+                        font-size: 0.62rem;
+                        padding: 6px 4px;
+                    }
+                    .preview-tab svg {
+                        display: none;
+                    }
+                    .section-title {
+                        font-size: 1.5rem;
+                    }
+                    .cta-banner-card h2 {
+                        font-size: 1.45rem;
+                    }
+                    .journey-card h3 {
+                        font-size: 1.2rem;
+                    }
+                    .cap-icon-box {
+                        width: 44px;
+                        height: 44px;
+                        border-radius: 12px;
+                    }
+                }
+
                 .animate-fade {
                     animation: fadeIn 0.3s ease;
                 }

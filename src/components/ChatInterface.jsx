@@ -627,12 +627,12 @@ function ChatInterface({
   };
 
   return (
-    <div className="flex flex-col h-full bg-slate-900/50 backdrop-blur-xl border-l border-white/5 relative">
+    <div className="chat-interface-root">
       {/* Header with Gemini-Live Mode Toggle & GPU Turbo Badge */}
-      <div className="p-2 sm:p-3 px-3 sm:px-4 border-b border-white/5 flex items-center justify-between gap-2 bg-slate-900/90 sticky top-0 z-10 flex-wrap sm:flex-nowrap">
-        <div className="flex items-center gap-2">
+      <div className="chat-header">
+        <div className="chat-header-left">
           <Sparkles className="text-purple-400 shrink-0" size={16} />
-          <h2 className="font-semibold text-slate-200 text-xs tracking-wider uppercase hidden xs:inline">
+          <h2 className="chat-header-title">
             Memory Assistant
           </h2>
 
@@ -641,17 +641,17 @@ function ChatInterface({
             <button
               type="button"
               onClick={() => setShowGpuModal(true)}
-              className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-all shadow-sm shadow-emerald-950/40 shrink-0"
+              className="chat-hw-badge badge-gpu"
               title="GPU Turbo Active (WebGPU Hardware Acceleration)"
             >
               <Zap size={10} className="text-emerald-400" />
-              <span>GPU Turbo</span>
+              <span>GPU</span>
             </button>
           ) : (
             <button
               type="button"
               onClick={() => setShowGpuModal(true)}
-              className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 transition-all shrink-0"
+              className="chat-hw-badge badge-cpu"
               title="Running on CPU (WebAssembly SIMD). Click to see GPU Turbo instructions."
             >
               <Cpu size={10} className="text-amber-400" />
@@ -663,16 +663,12 @@ function ChatInterface({
         {/* Gemini-Live Mode Toggle Button */}
         <button
           onClick={handleToggleLiveMode}
-          className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all border shrink-0 ${
-            isLiveMode
-              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-lg shadow-emerald-500/20 animate-pulse'
-              : 'bg-slate-800 text-slate-400 hover:text-white border-slate-700 hover:border-slate-600'
-          }`}
+          className={`chat-live-btn ${isLiveMode ? 'live-active' : ''}`}
           title="Toggle Hands-Free Live Voice Conversation (Gemini-Live style)"
         >
           <Radio size={12} className={isLiveMode ? 'text-emerald-400' : 'text-slate-400'} />
-          <span className="hidden sm:inline">{isLiveMode ? 'Gemini Live Active' : 'Start Gemini Live'}</span>
-          <span className="sm:hidden">{isLiveMode ? 'Live Active' : 'Live Voice'}</span>
+          <span className="live-btn-label-full">{isLiveMode ? 'Live Active' : 'Gemini Live'}</span>
+          <span className="live-btn-label-short">{isLiveMode ? 'Live' : 'Live'}</span>
         </button>
       </div>
 
@@ -742,7 +738,7 @@ function ChatInterface({
       )}
 
       {/* Messages Area */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-6 scrollbar-hide" ref={containerRef}>
+      <div className="chat-messages-area" ref={containerRef}>
         {messages.length === 0 && !showCamera && (
           <div className="h-full flex flex-col items-center justify-center text-slate-500 space-y-4 opacity-60">
             <div className="p-4 bg-slate-800 rounded-full mb-2 animate-pulse">
@@ -955,51 +951,51 @@ function ChatInterface({
       </div>
 
       {/* Input Footer */}
-      <div className="p-2.5 sm:p-4 bg-slate-900 border-t border-white/5 space-y-2 sm:space-y-3 z-20 pb-[max(12px,env(safe-area-inset-bottom))]">
+      <div className="chat-input-footer">
         {/* Quick actions */}
         {!showCamera && (
-          <div className="flex gap-2 overflow-x-auto pb-1">
+          <div className="chat-quick-actions">
             <button
               onClick={() => openCamera('vlm')}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 text-xs rounded-full border border-indigo-500/30 transition-colors"
+              className="qa-btn qa-indigo"
               title="Describe Scene & Read Text with Florence-2"
             >
-              <Eye size={14} /> Describe Scene (Florence-2)
+              <Eye size={14} /> <span className="qa-label-full">Describe Scene</span><span className="qa-label-short">Scene</span>
             </button>
             <button
               onClick={() => openCamera('person')}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-purple-600/20 hover:bg-purple-600/40 text-purple-300 text-xs rounded-full border border-purple-500/30 transition-colors"
+              className="qa-btn qa-purple"
             >
-              <Camera size={14} /> Scan Face
+              <Camera size={14} /> <span className="qa-label-full">Scan Face</span><span className="qa-label-short">Face</span>
             </button>
             <button
               onClick={() => openCamera('object')}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-orange-600/20 hover:bg-orange-600/40 text-orange-300 text-xs rounded-full border border-orange-500/30 transition-colors"
+              className="qa-btn qa-orange"
             >
-              <Package size={14} /> Find Object
+              <Package size={14} /> <span className="qa-label-full">Find Object</span><span className="qa-label-short">Object</span>
             </button>
             <button
               onClick={() => {
                 onEnroll();
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 text-xs rounded-full border border-emerald-500/30 transition-colors"
+              className="qa-btn qa-emerald"
             >
-              <UserPlus size={14} /> Enroll Person
+              <UserPlus size={14} /> <span className="qa-label-full">Enroll Person</span><span className="qa-label-short">Person</span>
             </button>
             <button
               onClick={() => {
                 onEnrollObject();
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600/20 hover:bg-blue-600/40 text-blue-300 text-xs rounded-full border border-blue-500/30 transition-colors"
+              className="qa-btn qa-blue"
             >
-              <PackagePlus size={14} /> Enroll Item
+              <PackagePlus size={14} /> <span className="qa-label-full">Enroll Item</span><span className="qa-label-short">Item</span>
             </button>
           </div>
         )}
 
         {/* Suggestions */}
         {suggestions.length > 0 && !showCamera && (
-          <div className="flex gap-2 overflow-x-auto pb-2 noscroll">
+          <div className="chat-suggestions-row">
             {suggestions.map((s, i) => (
               <button
                 key={i}
@@ -1029,7 +1025,7 @@ function ChatInterface({
         )}
 
         {/* Input Bar */}
-        <div className="relative flex items-end gap-2 bg-slate-800/50 p-2 rounded-3xl border border-white/10 shadow-lg focus-within:ring-2 focus-within:ring-purple-500/20 transition-all">
+        <div className="chat-input-bar">
           {/* Tools Toggle */}
           <div className="relative">
             <button
@@ -1165,6 +1161,221 @@ function ChatInterface({
         onClose={() => setShowGpuModal(false)}
         onGpuEnabled={() => setHasGpuAdapter(true)}
       />
+
+      <style>{`
+        .chat-interface-root {
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+          background: rgba(15,23,42,0.5);
+          backdrop-filter: blur(16px);
+          border-left: 1px solid rgba(255,255,255,0.05);
+          position: relative;
+          width: 100%;
+        }
+        .chat-header {
+          padding: 8px 12px;
+          border-bottom: 1px solid rgba(255,255,255,0.05);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          background: rgba(15,23,42,0.9);
+          position: sticky;
+          top: 0;
+          z-index: 10;
+          flex-shrink: 0;
+        }
+        .chat-header-left {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          min-width: 0;
+        }
+        .chat-header-title {
+          font-weight: 600;
+          color: #e2e8f0;
+          font-size: 0.75rem;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          margin: 0;
+          white-space: nowrap;
+        }
+        .chat-hw-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          padding: 2px 8px;
+          border-radius: 9999px;
+          font-size: 0.625rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: 0.2s;
+          border: 1px solid;
+          flex-shrink: 0;
+        }
+        .badge-gpu { background: rgba(16,185,129,0.15); color: #6ee7b7; border-color: rgba(16,185,129,0.3); }
+        .badge-gpu:hover { background: rgba(16,185,129,0.25); }
+        .badge-cpu { background: rgba(245,158,11,0.1); color: #fcd34d; border-color: rgba(245,158,11,0.3); }
+        .badge-cpu:hover { background: rgba(245,158,11,0.2); }
+
+        .chat-live-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 5px 10px;
+          border-radius: 9999px;
+          font-size: 0.7rem;
+          font-weight: 600;
+          transition: 0.2s;
+          border: 1px solid;
+          cursor: pointer;
+          flex-shrink: 0;
+          background: #1e293b;
+          color: #94a3b8;
+          border-color: #334155;
+        }
+        .chat-live-btn:hover { color: white; border-color: #475569; }
+        .chat-live-btn.live-active {
+          background: rgba(16,185,129,0.2);
+          color: #6ee7b7;
+          border-color: rgba(16,185,129,0.5);
+          box-shadow: 0 0 16px rgba(16,185,129,0.2);
+          animation: pulse-soft 2s ease-in-out infinite;
+        }
+        @keyframes pulse-soft {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.75; }
+        }
+        .live-btn-label-short { display: none; }
+
+        .chat-messages-area {
+          flex: 1;
+          overflow-y: auto;
+          padding: 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(148,163,184,0.2) transparent;
+        }
+        .chat-messages-area::-webkit-scrollbar { width: 4px; }
+        .chat-messages-area::-webkit-scrollbar-track { background: transparent; }
+        .chat-messages-area::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.2); border-radius: 2px; }
+
+        .chat-input-footer {
+          padding: 10px 12px;
+          background: #0f172a;
+          border-top: 1px solid rgba(255,255,255,0.05);
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          z-index: 20;
+          flex-shrink: 0;
+          padding-bottom: max(10px, env(safe-area-inset-bottom));
+        }
+
+        .chat-quick-actions {
+          display: flex;
+          gap: 6px;
+          overflow-x: auto;
+          padding-bottom: 2px;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+        .chat-quick-actions::-webkit-scrollbar { display: none; }
+        .qa-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 6px 12px;
+          font-size: 0.75rem;
+          font-weight: 500;
+          border-radius: 9999px;
+          border: 1px solid;
+          cursor: pointer;
+          transition: 0.15s;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .qa-indigo { background: rgba(79,70,229,0.2); color: #a5b4fc; border-color: rgba(99,102,241,0.3); }
+        .qa-indigo:hover { background: rgba(79,70,229,0.4); }
+        .qa-purple { background: rgba(124,58,237,0.2); color: #c4b5fd; border-color: rgba(139,92,246,0.3); }
+        .qa-purple:hover { background: rgba(124,58,237,0.4); }
+        .qa-orange { background: rgba(234,88,12,0.2); color: #fdba74; border-color: rgba(249,115,22,0.3); }
+        .qa-orange:hover { background: rgba(234,88,12,0.4); }
+        .qa-emerald { background: rgba(5,150,105,0.2); color: #6ee7b7; border-color: rgba(16,185,129,0.3); }
+        .qa-emerald:hover { background: rgba(5,150,105,0.4); }
+        .qa-blue { background: rgba(37,99,235,0.2); color: #93c5fd; border-color: rgba(59,130,246,0.3); }
+        .qa-blue:hover { background: rgba(37,99,235,0.4); }
+        .qa-label-short { display: none; }
+
+        .chat-suggestions-row {
+          display: flex;
+          gap: 6px;
+          overflow-x: auto;
+          padding-bottom: 4px;
+          scrollbar-width: none;
+        }
+        .chat-suggestions-row::-webkit-scrollbar { display: none; }
+
+        .chat-input-bar {
+          position: relative;
+          display: flex;
+          align-items: flex-end;
+          gap: 6px;
+          background: rgba(30,41,59,0.5);
+          padding: 8px;
+          border-radius: 24px;
+          border: 1px solid rgba(255,255,255,0.1);
+          box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+          transition: 0.2s;
+        }
+        .chat-input-bar:focus-within {
+          box-shadow: 0 4px 16px rgba(0,0,0,0.3), 0 0 0 2px rgba(139,92,246,0.2);
+        }
+
+        /* ============ MOBILE ============ */
+        @media (max-width: 1023px) {
+          .chat-interface-root {
+            border-left: none;
+          }
+        }
+        @media (max-width: 640px) {
+          .chat-header {
+            padding: 6px 10px;
+          }
+          .chat-header-title {
+            display: none;
+          }
+          .live-btn-label-full { display: none; }
+          .live-btn-label-short { display: inline; }
+          .chat-live-btn {
+            padding: 4px 8px;
+            font-size: 0.65rem;
+          }
+          .chat-messages-area {
+            padding: 12px 10px;
+            gap: 14px;
+          }
+          .chat-input-footer {
+            padding: 6px 8px;
+            gap: 6px;
+          }
+          .qa-label-full { display: none; }
+          .qa-label-short { display: inline; }
+          .qa-btn {
+            padding: 5px 10px;
+            font-size: 0.7rem;
+            gap: 4px;
+          }
+          .chat-input-bar {
+            padding: 6px;
+            border-radius: 20px;
+            gap: 4px;
+          }
+        }
+      `}</style>
     </div>
   );
 }

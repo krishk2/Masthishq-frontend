@@ -35,7 +35,6 @@ function App() {
   const [enrollType, setEnrollType] = useState('person'); // 'person' or 'object'
   const [captureTrigger, setCaptureTrigger] = useState(0);
   const [enrollData, setEnrollData] = useState(null);
-  const [mobileTab, setMobileTab] = useState('chat'); // 'chat' | 'avatar' (Mobile Assistant Switcher)
 
   // Authentication & Guard State
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -503,26 +502,8 @@ function App() {
     // Patient Assistant Main Stage
     content = (
       <div className="app-container">
-        {/* Mobile View Switcher (< 1024px) */}
-        <div className="mobile-assistant-switcher">
-          <button 
-            type="button"
-            className={`switcher-pill ${mobileTab === 'chat' ? 'active' : ''}`}
-            onClick={() => setMobileTab('chat')}
-          >
-            <span>💬 Chat & Vision</span>
-          </button>
-          <button 
-            type="button"
-            className={`switcher-pill ${mobileTab === 'avatar' ? 'active' : ''}`}
-            onClick={() => setMobileTab('avatar')}
-          >
-            <span>👤 Companion Avatar</span>
-          </button>
-        </div>
-
         {/* MAIN STAGE (FULL WIDTH) */}
-        <div className={`main-stage ${mobileTab === 'avatar' ? 'show-avatar-mobile' : 'show-chat-mobile'}`}>
+        <div className="main-stage">
           <div className="avatar-zone">
             <AvatarCanvas isSpeaking={isSpeaking} isProcessing={isProcessing} processingStatus={processingStatus} message={avatarMessage} />
           </div>
@@ -567,39 +548,6 @@ function App() {
             flex-direction: column; 
             width: 100%;
         }
-        .mobile-assistant-switcher {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 8px 16px;
-            background: rgba(15, 23, 42, 0.95);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            z-index: 20;
-            flex-shrink: 0;
-        }
-        .switcher-pill {
-            flex: 1;
-            max-width: 190px;
-            padding: 7px 14px;
-            border-radius: 20px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(255, 255, 255, 0.05);
-            color: #94a3b8;
-            cursor: pointer;
-            transition: 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .switcher-pill.active {
-            background: linear-gradient(90deg, #7c3aed, #4f46e5);
-            color: white;
-            border-color: #8b5cf6;
-            box-shadow: 0 2px 10px rgba(124, 58, 237, 0.35);
-        }
         .main-stage {
             flex: 1;
             display: flex;
@@ -611,7 +559,7 @@ function App() {
             height: 100%;
         }
         .avatar-zone {
-            width: 440px;
+            width: 420px;
             height: 100%;
             position: relative;
             background: transparent;
@@ -630,31 +578,28 @@ function App() {
             min-width: 0;
         }
 
+        /* Tablet: stack vertically, show mini avatar bar + full chat */
         @media (max-width: 1023px) {
-            .mobile-assistant-switcher {
-                display: flex;
-            }
             .main-stage {
                 flex-direction: column;
-                height: calc(100% - 48px);
             }
-            .show-chat-mobile .avatar-zone {
-                display: none !important;
+            .avatar-zone {
+                width: 100%;
+                height: 120px;
+                flex-shrink: 0;
+                overflow: hidden;
+                border-bottom: 1px solid rgba(255,255,255,0.08);
             }
-            .show-chat-mobile .chat-zone {
-                display: flex !important;
+            .chat-zone {
                 flex: 1;
                 width: 100%;
-                height: 100%;
+                min-height: 0;
             }
-            .show-avatar-mobile .avatar-zone {
-                display: flex !important;
-                flex: 1;
-                width: 100%;
-                height: 100%;
-            }
-            .show-avatar-mobile .chat-zone {
-                display: none !important;
+        }
+        /* Phone: even more compact avatar strip */
+        @media (max-width: 640px) {
+            .avatar-zone {
+                height: 90px;
             }
         }
       `}</style>
@@ -716,8 +661,11 @@ function App() {
         @media (max-width: 767px) {
           .main-content-scroll-area {
             margin-top: 56px;
-            height: calc(100dvh - 116px);
+            height: calc(100dvh - 56px - 60px);
             padding-bottom: 0px;
+          }
+          .view-patient-mode {
+            overflow: hidden;
           }
         }
       `}</style>
