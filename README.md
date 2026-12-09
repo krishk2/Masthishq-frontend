@@ -1,16 +1,23 @@
-# React + Vite
+# Masthishq Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React frontend for **Masthishq**, a multimodal memory assistant for people with Alzheimer's and dementia. It won 1st place at the Convolve 4.0 Pan-IIT Hackathon. The backend and models are in [krishk2/Masthishq](https://github.com/krishk2/Masthishq).
 
-Currently, two official plugins are available:
+**Live:** https://masthishq-frontend.onrender.com/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What's here
 
-## React Compiler
+- **Patient view:** camera recognition of enrolled people and objects (`CameraView`), voice and text chat answered from the patient's own memories (`ChatInterface`), memory quizzes, and an animated 3D avatar (react-three-fiber).
+- **Caregiver dashboard:** enroll people and objects, onboard patients, and send push reminders.
+- **On-device AI in the browser** (`src/services/`): Whisper and Moonshine speech-to-text, Silero VAD, and Florence-2 and SmolVLM vision, so audio and images can be processed without leaving the device.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the ESLint configuration
+React, Vite, three.js (react-three-fiber, drei), Framer Motion, Recharts, Axios.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+```bash
+npm install
+echo "VITE_API_BASE=http://localhost:8000" > .env   # backend URL
+npm run dev
+```
